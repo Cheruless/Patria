@@ -5,8 +5,8 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://patria-mysql:3306/ms_scrap_diputados
-    username: "user_scrap_diputados"
-    password: "ms.SDiputados.1"
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
 
   jpa:
     hibernate:

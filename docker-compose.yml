@@ -4,7 +4,13 @@ services:
     image: mysql:8.0.46
     container_name: patria-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      SCRAP_DIPUTADOS_DB_USER: ${SCRAP_DIPUTADOS_DB_USER}
+      SCRAP_DIPUTADOS_DB_PASSWORD: ${SCRAP_DIPUTADOS_DB_PASSWORD}
+      SCRAP_LOCATIONS_DB_USER: ${SCRAP_LOCATIONS_DB_USER}
+      SCRAP_LOCATIONS_DB_PASSWORD: ${SCRAP_LOCATIONS_DB_PASSWORD}
+      PROFILE_DB_USER: ${PROFILE_DB_USER}
+      PROFILE_DB_PASSWORD: ${PROFILE_DB_PASSWORD}
     volumes:
       - mysql-data:/var/lib/mysql
       - ./mysql/init:/docker-entrypoint-initdb.d
@@ -26,8 +32,10 @@ services:
     container_name: patria-scrap-diputados
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_scrap_diputados
-      SPRING_DATASOURCE_USERNAME: user_scrap_diputados
-      SPRING_DATASOURCE_PASSWORD: ms.SDiputados.1
+      SPRING_DATASOURCE_USERNAME: ${SCRAP_DIPUTADOS_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${SCRAP_DIPUTADOS_DB_PASSWORD}
+      MYSQL_USER: ${SCRAP_DIPUTADOS_DB_USER}
+      MYSQL_PASSWORD: ${SCRAP_DIPUTADOS_DB_PASSWORD}
     ports:
       - "8081:8080"
     depends_on:
@@ -44,8 +52,10 @@ services:
     container_name: patria-scrap-locations
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_scrap_locations
-      SPRING_DATASOURCE_USERNAME: user_scrap_locations
-      SPRING_DATASOURCE_PASSWORD: ms.SLocations.1
+      SPRING_DATASOURCE_USERNAME: ${SCRAP_LOCATIONS_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${SCRAP_LOCATIONS_DB_PASSWORD}
+      MYSQL_USER: ${SCRAP_LOCATIONS_DB_USER}
+      MYSQL_PASSWORD: ${SCRAP_LOCATIONS_DB_PASSWORD}
     ports:
       - "8082:8080"
     depends_on:
@@ -62,8 +72,10 @@ services:
     container_name: patria-diputado-profile
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_profile
-      SPRING_DATASOURCE_USERNAME: user_profiles
-      SPRING_DATASOURCE_PASSWORD: ms.Profiles.1
+      SPRING_DATASOURCE_USERNAME: ${PROFILE_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${PROFILE_DB_PASSWORD}
+      MYSQL_USER: ${PROFILE_DB_USER}
+      MYSQL_PASSWORD: ${PROFILE_DB_PASSWORD}
     ports:
       - "8083:8080"
     depends_on:
